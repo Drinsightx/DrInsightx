@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DrInsightX – Medical Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0A0F1E;color:#F8FAFC;font-family:'Inter',system-ui,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;}
+a{text-decoration:none;}
+button{cursor:pointer;font-family:inherit;}
+
+/* SPLASH */
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(160deg,#0A0F1E 0%,#0D2137 60%,#0A1A2E 100%);position:relative;overflow:hidden;}
+#splash::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#0D948818 0%,transparent 70%);top:30%;left:50%;transform:translate(-50%,-50%);}
+.splash-logo-wrap{position:relative;z-index:1;margin-bottom:24px;animation:fadeUp 0.7s ease both;}
+.splash-logo-bg{width:90px;height:90px;border-radius:24px;background:linear-gradient(135deg,#0D9488,#0891B2);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px #0D948840;}
+.splash-logo-icon{font-size:44px;}
+.splash-title{font-size:30px;font-weight:900;color:#F8FAFC;letter-spacing:-1px;animation:fadeUp 0.85s ease both;}
+.splash-title span{color:#0D9488;}
+.splash-sub{font-size:10px;color:#64748B;margin-top:8px;letter-spacing:4px;text-transform:uppercase;animation:fadeUp 1s ease both;}
+.splash-tagline{font-size:13px;color:#94A3B8;margin-top:12px;animation:fadeUp 1.1s ease both;}
+.splash-progress{width:140px;height:2px;background:#111827;border-radius:2px;margin-top:48px;overflow:hidden;animation:fadeUp 1.2s ease both;}
+.splash-progress-bar{height:100%;background:linear-gradient(90deg,#0D9488,#3B82F6);border-radius:2px;animation:loadbar 1.6s ease forwards;}
+@keyframes loadbar{from{width:0%;}to{width:100%;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* DISCLAIMER */
+#disclaimer{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:linear-gradient(160deg,#0A0F1E,#0D2137);}
+.disc-box{max-width:380px;width:100%;}
+.disc-card{padding:20px;border-radius:20px;background:#111827;border:1px solid #1E3A5F;margin-bottom:24px;box-shadow:0 4px 24px #0D948820;}
+.disc-card p{color:#94A3B8;font-size:14px;line-height:1.85;}
+.disc-card strong.warn{color:#F59E0B;}
+.disc-card strong.red{color:#EF4444;}
+.btn-primary{width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#0D9488,#0891B2);color:#fff;font-weight:700;font-size:16px;letter-spacing:0.3px;box-shadow:0 4px 16px #0D948840;}
+
+/* APP */
+#app{display:none;padding-bottom:80px;}
+
+/* HEADER */
+.header{padding:14px 16px 12px;background:#0D1424;position:sticky;top:0;z-index:50;border-bottom:1px solid #1E293B;backdrop-filter:blur(12px);}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-icon-sm{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0D9488,#0891B2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.logo-title{font-size:17px;font-weight:800;letter-spacing:-0.3px;}
+.logo-sub{font-size:10px;color:#0D9488;letter-spacing:0.5px;}
+.search-row{display:flex;gap:8px;}
+.search-input{flex:1;padding:11px 14px;border-radius:12px;border:1px solid #1E293B;background:#111827;color:#F8FAFC;font-size:14px;outline:none;transition:border-color 0.2s;}
+.search-input:focus{border-color:#0D9488;}
+.search-input::placeholder{color:#4B5563;}
+.search-btn{padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#0D9488,#0891B2);color:#fff;font-weight:700;font-size:14px;box-shadow:0 2px 8px #0D948840;}
+
+/* CONTENT */
+.content{padding:16px;}
+.section-label{font-size:10px;color:#4B5563;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;font-weight:600;}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.chip{padding:7px 14px;border-radius:20px;border:1px solid #0D948860;background:#0D948812;color:#0D9488;font-size:12px;font-weight:500;}
+
+/* CATEGORIES */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.cat-card{padding:14px 12px;border-radius:12px;border:1px solid #1E293B;background:#111827;text-align:left;display:flex;align-items:center;gap:10px;}
+.cat-icon{font-size:24px;}
+.cat-name{font-size:13px;font-weight:600;color:#F8FAFC;}
+.cat-bar{width:24px;height:2px;border-radius:1px;margin-top:4px;}
+
+/* HISTORY */
+.hist-item{width:100%;padding:10px 14px;border-radius:10px;border:1px solid #1E293B;background:#111827;color:#94A3B8;text-align:left;display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;}
+
+/* AI RESULT */
+.result-card{padding:20px;border-radius:16px;background:#111827;border:1px solid #0D9488;margin-bottom:16px;}
+.result-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.result-emoji{font-size:28px;}
+.result-title{font-size:18px;font-weight:800;}
+.result-badge{font-size:11px;padding:2px 8px;border-radius:12px;background:#0D948833;color:#0D9488;font-weight:600;}
+.fav-btn{background:transparent;border:none;font-size:22px;}
+.result-overview{font-size:13px;color:#94A3B8;line-height:1.7;margin-bottom:14px;}
+.kp-label{font-size:11px;color:#0D9488;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.kp-item{display:flex;gap:8px;margin-bottom:6px;font-size:13px;color:#94A3B8;}
+.kp-arrow{color:#0D9488;flex-shrink:0;}
+.india-box{padding:10px 12px;border-radius:10px;background:#0A0F1E;margin-bottom:12px;}
+.india-label{font-size:11px;color:#F59E0B;font-weight:700;margin-bottom:4px;}
+.india-text{font-size:12px;color:#94A3B8;}
+.note-box{padding:10px 12px;border-radius:10px;background:#EF444411;border:1px solid #EF444433;}
+.note-label{font-size:11px;color:#EF4444;font-weight:700;margin-bottom:4px;}
+.note-text{font-size:12px;color:#94A3B8;}
+.ai-disclaimer{margin-top:12px;padding:8px 12px;border-radius:8px;background:#0A0F1E;font-size:11px;color:#64748B;font-style:italic;}
+
+/* SOURCES */
+.sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.source-btn{padding:10px 12px;border-radius:10px;background:#111827;color:#F8FAFC;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;}
+.source-arrow{margin-left:auto;font-size:10px;}
+
+/* LOADING */
+.loading{text-align:center;padding:40px 0;}
+.loading-icon{font-size:36px;margin-bottom:12px;}
+.loading-text{color:#0D9488;font-weight:600;}
+.loading-sub{color:#94A3B8;font-size:12px;margin-top:4px;}
+
+/* CALCULATORS */
+.calc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.calc-chip{padding:8px 12px;border-radius:10px;border:1px solid #1E293B;background:#111827;color:#F8FAFC;font-size:12px;font-weight:600;}
+.calc-chip.active{border-color:#0D9488;background:linear-gradient(135deg,#0D9488,#0891B2);}
+.calc-box{padding:16px;border-radius:16px;background:#111827;border:1px solid #1E293B;}
+.calc-row{display:flex;gap:12px;margin-bottom:12px;}
+.calc-field{flex:1;}
+.calc-label{display:block;font-size:12px;color:#94A3B8;margin-bottom:4px;}
+.calc-input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #1E293B;background:#0A0F1E;color:#F8FAFC;font-size:14px;}
+.calc-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#0D9488,#0891B2);color:#fff;font-weight:700;font-size:14px;margin-top:4px;box-shadow:0 2px 8px #0D948840;}
+.result-display{margin-top:16px;padding:16px;border-radius:12px;background:#0A0F1E;text-align:center;border-width:2px;border-style:solid;}
+.result-num{font-size:36px;font-weight:800;}
+.result-unit{font-size:12px;color:#94A3B8;}
+.result-cat{font-size:14px;font-weight:600;margin-top:4px;}
+.seg-row{display:flex;gap:8px;margin-bottom:12px;}
+.seg-btn{flex:1;padding:8px;border-radius:8px;border:1px solid #1E293B;background:#0A0F1E;color:#F8FAFC;font-size:13px;}
+.seg-btn.active{border-color:#0D9488;background:#0D9488;}
+
+/* NEWS */
+.news-card{padding:16px;border-radius:12px;background:#111827;border:1px solid #1E293B;margin-bottom:10px;}
+.news-tag{font-size:10px;padding:3px 9px;border-radius:10px;background:#0D948820;color:#0D9488;font-weight:700;letter-spacing:0.3px;}
+.news-time{font-size:11px;color:#94A3B8;}
+.news-title{font-size:13px;font-weight:600;line-height:1.5;margin-top:8px;}
+.news-source{font-size:11px;color:#94A3B8;margin-top:4px;}
+
+/* FAVORITES */
+.fav-item{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #1E293B;background:#111827;color:#F8FAFC;text-align:left;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.fav-name{font-size:14px;font-weight:600;}
+.fav-open{color:#94A3B8;font-size:12px;}
+.empty{text-align:center;padding:40px;color:#94A3B8;}
+.empty-icon{font-size:36px;margin-bottom:8px;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#111827;border-top:1px solid #334155;display:flex;z-index:100;}
+.nav-btn{flex:1;padding:10px 4px;border:none;background:transparent;color:#94A3B8;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;}
+.nav-btn.active{color:#0D9488;}
+.nav-icon{font-size:18px;}
+.nav-label{font-size:10px;}
+
+.hidden{display:none!important;}
+.flex-col{display:flex;flex-direction:column;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo-wrap">
+    <div class="splash-logo-bg">
+      <span class="splash-logo-icon">⚕️</span>
+    </div>
+  </div>
+  <div class="splash-title">Dr<span>Insight</span>X</div>
+  <div class="splash-sub">by CVX Pharmacy</div>
+  <div class="splash-tagline">Medical Intelligence Platform</div>
+  <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+</div>
+
+<!-- DISCLAIMER -->
+<div id="disclaimer" style="display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+  <div class="disc-box">
+    <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#0D9488,#0891B2);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;">⚕️</div>
+    <h2 style="font-size:22px;font-weight:800;text-align:center;margin-bottom:16px;letter-spacing:-0.5px;">Important Disclaimer</h2>
+    <div class="disc-card">
+      <p>
+        <strong class="warn">DrInsightX</strong> provides <strong>educational information only.</strong><br><br>
+        It does <strong class="red">not</strong> diagnose, treat, prescribe, or replace professional medical advice.<br><br>
+        Always consult a qualified healthcare professional for medical decisions. AI-generated content must be verified from official sources.
+      </p>
+    </div>
+    <button class="btn-primary" onclick="startApp()">I Understand — Continue</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-wrap">
+        <div class="logo-icon-sm">⚕️</div>
+        <div>
+          <div class="logo-title">DrInsightX</div>
+          <div class="logo-sub">MEDICAL INTELLIGENCE</div>
+        </div>
+      </div>
+      <button onclick="showTab('favorites')" style="padding:7px 11px;border-radius:10px;border:1px solid #1E293B;background:#111827;color:#94A3B8;font-size:16px;">⭐</button>
+    </div>
+    <div class="search-row">
+      <input id="searchInput" class="search-input" placeholder="Search drug, disease, lab test..." onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button class="search-btn" onclick="doSearch()">🔍</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="tab-home" class="content">
+    <div class="section-label">Quick Search</div>
+    <div class="chips" id="quickChips"></div>
+    <div class="section-label">Categories</div>
+    <div class="cat-grid" id="catGrid"></div>
+    <div class="section-label">Recent Searches</div>
+    <div id="histList"></div>
+  </div>
+
+  <!-- SEARCH RESULT -->
+  <div id="tab-search" class="content hidden">
+    <div id="loadingDiv" class="loading hidden">
+      <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#0D9488,#0891B2);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;animation:pulse 1.5s infinite;">⚕️</div>
+      <div class="loading-text">Searching medical databases...</div>
+      <div class="loading-sub">OpenFDA • MedlinePlus • Built-in Knowledge</div>
+    </div>
+    <div id="resultDiv" class="hidden"></div>
+    <div id="errorDiv" class="hidden" style="text-align:center;padding:40px;">
+      <div style="font-size:32px;">⚠️</div>
+      <div style="color:#F59E0B;margin-top:8px;">Could not load AI summary</div>
+      <div style="color:#94A3B8;font-size:12px;">Check connection and try again</div>
+    </div>
+  </div>
+
+  <!-- CALCULATORS -->
+  <div id="tab-calc" class="content hidden">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">🧮 Medical Calculators</div>
+    <div class="calc-chips" id="calcChips"></div>
+    <div class="calc-box" id="calcBox"></div>
+    <div style="margin-top:10px;font-size:11px;color:#64748B;text-align:center;">⚕️ For clinical use only. Always verify with official references.</div>
+  </div>
+
+  <!-- NEWS -->
+  <div id="tab-news" class="content hidden">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">📰 Medical News</div>
+    <div id="newsList"></div>
+    <div style="padding:16px;border-radius:12px;background:#111827;border:1px dashed #334155;text-align:center;">
+      <div style="font-size:12px;color:#94A3B8;">🌐 Live news feeds coming soon</div>
+      <a href="https://www.who.int/news" target="_blank" style="display:inline-block;margin-top:8px;color:#0D9488;font-size:12px;">Visit WHO News ↗</a>
+    </div>
+  </div>
+
+  <!-- FAVORITES -->
+  <div id="tab-favorites" class="content hidden">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">⭐ Favorites</div>
+    <div id="favList"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="showTab('home')">
+      <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+    </button>
+    <button class="nav-btn" id="nav-search" onclick="showTab('search')">
+      <span class="nav-icon">🔍</span><span class="nav-label">Search</span>
+    </button>
+    <button class="nav-btn" id="nav-calc" onclick="showTab('calc')">
+      <span class="nav-icon">🧮</span><span class="nav-label">Calculators</span>
+    </button>
+    <button class="nav-btn" id="nav-news" onclick="showTab('news')">
+      <span class="nav-icon">📰</span><span class="nav-label">News</span>
+    </button>
+    <button class="nav-btn" id="nav-favorites" onclick="showTab('favorites')">
+      <span class="nav-icon">⭐</span><span class="nav-label">Saved</span>
+    </button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const quickSearches = ["Metformin","Aspirin","Hypertension","HbA1c","Chloramphenicol","Atorvastatin"];
+const categories = [
+  {id:"drug",label:"Drug Info",icon:"💊",color:"#0D9488"},
+  {id:"disease",label:"Disease Info",icon:"🦠",color:"#8B5CF6"},
+  {id:"lab",label:"Lab Tests",icon:"🧪",color:"#3B82F6"},
+  {id:"calc",label:"Calculators",icon:"🧮",color:"#F59E0B"},
+  {id:"news",label:"Medical News",icon:"📰",color:"#EF4444"},
+  {id:"guidelines",label:"Guidelines",icon:"📋",color:"#10B981"},
+  {id:"patient",label:"Patient Education",icon:"👨‍⚕️",color:"#EC4899"},
+];
+const sources = [
+  {name:"WHO",url:"https://www.who.int/search?query=",icon:"🌍",color:"#0D9488"},
+  {name:"MedlinePlus",url:"https://medlineplus.gov/search/?query=",icon:"📖",color:"#3B82F6"},
+  {name:"DailyMed",url:"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=",icon:"💉",color:"#8B5CF6"},
+  {name:"OpenFDA",url:"https://open.fda.gov/apis/drug/label/explorer/?search=",icon:"🔬",color:"#F59E0B"},
+  {name:"PubMed",url:"https://pubmed.ncbi.nlm.nih.gov/?term=",icon:"📚",color:"#EF4444"},
+  {name:"CDC",url:"https://www.cdc.gov/search/?query=",icon:"🏥",color:"#10B981"},
+  {name:"NIH",url:"https://search.nih.gov/search?query=",icon:"🧬",color:"#EC4899"},
+];
+const newsItems = [
+  {title:"WHO Issues New Antimicrobial Resistance Guidelines 2026",source:"WHO",time:"2h ago",tag:"Guidelines"},
+  {title:"India's National Health Policy: New NCD Management Protocols",source:"MoHFW",time:"5h ago",tag:"Policy"},
+  {title:"Chloramphenicol OTC Sales: CDSCO Issues Advisory",source:"CDSCO",time:"1d ago",tag:"Regulation"},
+  {title:"Type 2 Diabetes Reversal: New Clinical Evidence 2026",source:"PubMed",time:"2d ago",tag:"Research"},
+  {title:"Essential Medicines List Updated by WHO",source:"WHO",time:"3d ago",tag:"Updates"},
+];
+let history = ["Metformin","Hypertension","HbA1c"];
+let favorites = ["Chloramphenicol","Gray Baby Syndrome"];
+let activeCalc = "bmi";
+let currentQuery = "";
+
+// ─── INIT ────────────────────────────────────────────────
+setTimeout(()=>{
+  document.getElementById('splash').style.display='none';
+  document.getElementById('disclaimer').style.display='flex';
+},1800);
+
+function startApp(){
+  document.getElementById('disclaimer').style.display='none';
+  document.getElementById('app').style.display='block';
+  renderHome();
+  renderCalcs();
+  renderNews();
+  renderFavs();
+}
+
+// ─── TABS ────────────────────────────────────────────────
+function showTab(tab){
+  ['home','search','calc','news','favorites'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('hidden', t!==tab);
+    document.getElementById('nav-'+t).classList.toggle('active', t===tab);
+  });
+  if(tab==='home') renderHome();
+  if(tab==='favorites') renderFavs();
+}
+
+// ─── HOME ────────────────────────────────────────────────
+function renderHome(){
+  // Quick chips
+  const cc = document.getElementById('quickChips');
+  cc.innerHTML = quickSearches.map(q=>`<button class="chip" onclick="searchTopic('${q}')">${q}</button>`).join('');
+  // Categories
+  const cg = document.getElementById('catGrid');
+  cg.innerHTML = categories.map(c=>`
+    <button class="cat-card" onclick="catClick('${c.id}')">
+      <span class="cat-icon">${c.icon}</span>
+      <div>
+        <div class="cat-name">${c.label}</div>
+        <div class="cat-bar" style="background:${c.color}"></div>
+      </div>
+    </button>`).join('');
+  // History
+  const hl = document.getElementById('histList');
+  hl.innerHTML = history.slice(0,5).map(h=>`
+    <button class="hist-item" onclick="searchTopic('${h}')">
+      <span>🕐</span> ${h}
+    </button>`).join('');
+}
+
+function catClick(id){
+  if(id==='calc'){showTab('calc');return;}
+  if(id==='news'){showTab('news');return;}
+  const cat = categories.find(c=>c.id===id);
+  searchTopic(cat.label);
+}
+
+// ─── SEARCH ──────────────────────────────────────────────
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  if(q) searchTopic(q);
+}
+
+function searchTopic(q){
+  document.getElementById('searchInput').value = q;
+  currentQuery = q;
+  if(!history.includes(q)) history.unshift(q);
+  showTab('search');
+  document.getElementById('loadingDiv').classList.remove('hidden');
+  document.getElementById('resultDiv').classList.add('hidden');
+  document.getElementById('errorDiv').classList.add('hidden');
+  fetchAI(q);
+}
+
+async function fetchAI(q){
+  try{
+    // Try MedlinePlus free API first
+    const mlUrl = `https://connect.medlineplus.gov/application?mainSearchCriteria.v.cs=2.16.840.1.113883.6.90&mainSearchCriteria.v.dn=${encodeURIComponent(q)}&knowledgeResponseType=application/json&informationRecipient.languageCode.c=en`;
+    
+    // Try OpenFDA drug search
+    const fdaUrl = `https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=1`;
+
+    let fdaData = null, mlData = null;
+
+    // Fetch OpenFDA
+    try{
+      const fdaRes = await fetch(fdaUrl);
+      if(fdaRes.ok) fdaData = await fdaRes.json();
+    }catch(e){}
+
+    // Fetch MedlinePlus
+    try{
+      const mlRes = await fetch(mlUrl);
+      if(mlRes.ok) mlData = await mlRes.json();
+    }catch(e){}
+
+    // Build result from available data
+    const result = buildResult(q, fdaData, mlData);
+    showResult(result, q);
+
+  }catch(e){
+    // Fallback: show built-in summary with trusted source links
+    showResult(buildFallback(q), q);
+  }
+}
+
+function buildResult(q, fda, ml){
+  let overview = '', keyPoints = [], importantNote = '', type = 'Medical Topic';
+  const emoji = getEmoji(q);
+
+  // Extract from OpenFDA
+  if(fda && fda.results && fda.results[0]){
+    const d = fda.results[0];
+    type = 'Drug';
+    if(d.indications_and_usage) overview = cleanFDA(d.indications_and_usage[0]).slice(0,300)+'...';
+    if(d.warnings) importantNote = cleanFDA(d.warnings[0]).slice(0,200);
+    if(d.dosage_and_administration) keyPoints.push('Dosage: '+cleanFDA(d.dosage_and_administration[0]).slice(0,100));
+    if(d.contraindications) keyPoints.push('Contraindicated in: '+cleanFDA(d.contraindications[0]).slice(0,100));
+    if(d.adverse_reactions) keyPoints.push('Side effects: '+cleanFDA(d.adverse_reactions[0]).slice(0,100));
+  }
+
+  // Fill gaps with built-in knowledge
+  if(!overview) overview = getBuiltInOverview(q);
+  if(keyPoints.length===0) keyPoints = getBuiltInPoints(q);
+  if(!importantNote) importantNote = getBuiltInNote(q);
+
+  return {
+    topic: q.charAt(0).toUpperCase()+q.slice(1),
+    type: type,
+    overview: overview || `${q} is an important medical topic. Search the trusted sources below for detailed, verified information.`,
+    keyPoints: keyPoints.length ? keyPoints : ['Refer to MedlinePlus for detailed information','Check DailyMed for drug label information','Consult PubMed for latest research','Always verify with a qualified healthcare professional'],
+    indiaRelevance: getIndiaRelevance(q),
+    importantNote: importantNote || 'Always consult a qualified healthcare professional before making any clinical decisions.',
+    emoji: emoji
+  };
+}
+
+function buildFallback(q){
+  return {
+    topic: q.charAt(0).toUpperCase()+q.slice(1),
+    type: 'Medical Topic',
+    overview: getBuiltInOverview(q) || `${q} is a medical topic. Please refer to the trusted sources below for accurate, up-to-date information.`,
+    keyPoints: getBuiltInPoints(q),
+    indiaRelevance: getIndiaRelevance(q),
+    importantNote: getBuiltInNote(q) || 'Always consult a qualified healthcare professional.',
+    emoji: getEmoji(q)
+  };
+}
+
+function cleanFDA(text){
+  return text.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+}
+
+function getEmoji(q){
+  const ql = q.toLowerCase();
+  if(ql.includes('metformin')||ql.includes('insulin')||ql.includes('glipizide')||ql.includes('diabetes')) return '💊';
+  if(ql.includes('aspirin')||ql.includes('ibuprofen')||ql.includes('paracetamol')) return '💊';
+  if(ql.includes('chloramphenicol')||ql.includes('antibiotic')||ql.includes('amoxicillin')) return '🧬';
+  if(ql.includes('hba1c')||ql.includes('blood')||ql.includes('glucose')) return '🩸';
+  if(ql.includes('hypertension')||ql.includes('bp')||ql.includes('pressure')) return '❤️';
+  if(ql.includes('kidney')||ql.includes('renal')||ql.includes('egfr')) return '🫘';
+  if(ql.includes('liver')||ql.includes('hepat')) return '🫁';
+  if(ql.includes('cancer')||ql.includes('tumor')) return '🔬';
+  if(ql.includes('covid')||ql.includes('virus')||ql.includes('infection')) return '🦠';
+  return '⚕️';
+}
+
+const builtIn = {
+  metformin:{overview:'Metformin is a biguanide antidiabetic drug and first-line treatment for Type 2 Diabetes Mellitus. It works by reducing hepatic glucose production and improving insulin sensitivity in peripheral tissues. It does not cause hypoglycemia when used alone.',points:['First-line drug for T2DM per WHO & ADA guidelines','Mechanism: Inhibits hepatic gluconeogenesis via AMPK activation','Also used in PCOS and pre-diabetes management','Lactic acidosis risk in renal impairment — check eGFR before prescribing'],note:'Contraindicated if eGFR <30 mL/min. Hold before contrast media procedures.',india:'Metformin is on India\'s National Essential Medicines List. Widely used across primary health centres for NCD management.'},
+  chloramphenicol:{overview:'Chloramphenicol is a broad-spectrum bacteriostatic antibiotic that inhibits bacterial protein synthesis by binding to the 50S ribosomal subunit. Despite its efficacy, serious adverse effects limit its use.',points:['Mechanism: Inhibits peptidyl transferase on 50S ribosome','Gray Baby Syndrome: toxic in neonates due to immature UDP-glucuronosyltransferase','Aplastic anemia: rare but potentially fatal idiosyncratic reaction','Still available OTC in India — major regulatory concern'],note:'Avoid in neonates, pregnant women, and patients with bone marrow suppression. Therapeutic drug monitoring recommended.',india:'Chloramphenicol eye drops remain OTC in India. Systemic use requires prescription but enforcement is inconsistent across states.'},
+  aspirin:{overview:'Aspirin (acetylsalicylic acid) is a non-selective COX inhibitor with analgesic, antipyretic, anti-inflammatory, and antiplatelet properties. Low-dose aspirin is cornerstone therapy in cardiovascular disease prevention.',points:['Irreversibly inhibits COX-1 and COX-2 enzymes','Low dose (75-150mg): antiplatelet for CVD prevention','Risk of GI bleeding, peptic ulcer — use with PPI if needed','Reye\'s syndrome risk in children with viral illness — avoid under 16'],note:'Do not use in children under 16 with fever. Caution in patients with bleeding disorders or active peptic ulcer.',india:'Widely used for secondary prevention of MI and stroke. Available OTC in India — patient counselling on GI risks is essential.'},
+  hypertension:{overview:'Hypertension (high blood pressure) is defined as systolic BP ≥140 mmHg or diastolic BP ≥90 mmHg (WHO/ISH). It is a leading risk factor for stroke, MI, heart failure and CKD.',points:['Normal: <120/80 | Elevated: 120-129/<80 | Stage 1: 130-139/80-89 | Stage 2: ≥140/90','First-line drugs: ACE inhibitors, ARBs, CCBs, thiazide diuretics','Lifestyle: salt restriction <5g/day, exercise, weight loss, quit smoking','White coat hypertension: confirm with ABPM or home BP monitoring'],note:'Hypertensive urgency (>180/120 without organ damage) requires oral medication and close monitoring, not IV therapy.',india:'Hypertension affects ~28% of Indian adults. Salt intake and stress are major contributors. Many patients remain undiagnosed.'},
+  hba1c:{overview:'HbA1c (Glycated Haemoglobin) reflects average blood glucose over the past 2-3 months. It is the gold standard for monitoring long-term glycaemic control in diabetes management.',points:['Normal: <5.7% | Pre-diabetes: 5.7-6.4% | Diabetes: ≥6.5%','Target for most diabetics: <7% (ADA) or <7.5% (individualized)','Not affected by short-term glucose fluctuations or fasting status','False results in haemoglobinopathies (sickle cell, thalassemia) — use fructosamine instead'],note:'HbA1c may underestimate glucose in iron deficiency anemia and overestimate in haemolytic anemia.',india:'Thalassemia is prevalent in India — always check for haemoglobinopathy before relying solely on HbA1c.'},
+};
+
+function getBuiltInOverview(q){
+  const k = Object.keys(builtIn).find(k=>q.toLowerCase().includes(k));
+  return k ? builtIn[k].overview : '';
+}
+function getBuiltInPoints(q){
+  const k = Object.keys(builtIn).find(k=>q.toLowerCase().includes(k));
+  return k ? builtIn[k].points : [];
+}
+function getBuiltInNote(q){
+  const k = Object.keys(builtIn).find(k=>q.toLowerCase().includes(k));
+  return k ? builtIn[k].note : '';
+}
+function getIndiaRelevance(q){
+  const k = Object.keys(builtIn).find(k=>q.toLowerCase().includes(k));
+  return k ? builtIn[k].india : 'Refer to CDSCO, MOHFW, and Indian pharmacopoeia guidelines for India-specific information.';
+}
+
+function showResult(r, q){
+  document.getElementById('loadingDiv').classList.add('hidden');
+  const isFav = favorites.includes(r.topic);
+  const srcHTML = sources.map(s=>`
+    <a href="${s.url+encodeURIComponent(q)}" target="_blank" class="source-btn" style="border:1px solid ${s.color}44;">
+      ${s.icon} ${s.name}<span class="source-arrow" style="color:${s.color}">↗</span>
+    </a>`).join('');
+
+  const html = `
+    <div class="result-card">
+      <div class="result-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="result-emoji">${r.emoji}</span>
+          <div>
+            <div class="result-title">${r.topic}</div>
+            <span class="result-badge">${r.type}</span>
+          </div>
+        </div>
+        <button class="fav-btn" id="favBtn" onclick="toggleFav('${r.topic}')">${isFav?'⭐':'☆'}</button>
+      </div>
+      <div class="result-overview">${r.overview}</div>
+      <div class="kp-label">Key Points</div>
+      ${r.keyPoints.map(p=>`<div class="kp-item"><span class="kp-arrow">▸</span>${p}</div>`).join('')}
+      ${r.indiaRelevance?`<div class="india-box" style="margin-top:12px;"><div class="india-label">🇮🇳 India Relevance</div><div class="india-text">${r.indiaRelevance}</div></div>`:''}
+      ${r.importantNote?`<div class="note-box"><div class="note-label">⚠️ Important Note</div><div class="note-text">${r.importantNote}</div></div>`:''}
+      <div class="ai-disclaimer">🤖 AI-generated educational summary. Verify details from the official references below.</div>
+    </div>
+    <div class="section-label">🔗 Verify from Trusted Sources</div>
+    <div class="sources-grid">${srcHTML}</div>`;
+
+  document.getElementById('resultDiv').innerHTML = html;
+  document.getElementById('resultDiv').classList.remove('hidden');
+}
+
+function toggleFav(topic){
+  if(favorites.includes(topic)){
+    favorites = favorites.filter(f=>f!==topic);
+    document.getElementById('favBtn').textContent='☆';
+  } else {
+    favorites.unshift(topic);
+    document.getElementById('favBtn').textContent='⭐';
+  }
+}
+
+// ─── CALCULATORS ─────────────────────────────────────────
+const calcs = [
+  {id:"bmi",label:"BMI",icon:"⚖️"},
+  {id:"egfr",label:"eGFR",icon:"🫘"},
+  {id:"crcl",label:"CrCl",icon:"💧"},
+  {id:"bsa",label:"BSA",icon:"📐"},
+  {id:"bp",label:"BP Class",icon:"❤️"},
+  {id:"bsugar",label:"Blood Sugar",icon:"🩸"},
+];
+
+function renderCalcs(){
+  document.getElementById('calcChips').innerHTML = calcs.map(c=>
+    `<button class="calc-chip${c.id===activeCalc?' active':''}" onclick="setCalc('${c.id}')">${c.icon} ${c.label}</button>`
+  ).join('');
+  renderCalcBox();
+}
+
+function setCalc(id){
+  activeCalc=id;
+  renderCalcs();
+}
+
+function renderCalcBox(){
+  const box = document.getElementById('calcBox');
+  if(activeCalc==='bmi') box.innerHTML=`
+    <div class="calc-row">
+      <div class="calc-field"><label class="calc-label">Height (cm)</label><input class="calc-input" id="bmiH" type="number" placeholder="170"></div>
+      <div class="calc-field"><label class="calc-label">Weight (kg)</label><input class="calc-input" id="bmiW" type="number" placeholder="70"></div>
+    </div>
+    <button class="calc-btn" onclick="calcBMI()">Calculate BMI</button>
+    <div id="bmiResult" class="hidden"></div>`;
+
+  if(activeCalc==='egfr') box.innerHTML=`
+    <div class="calc-row">
+      <div class="calc-field"><label class="calc-label">Creatinine (mg/dL)</label><input class="calc-input" id="egfrCr" type="number" placeholder="1.0"></div>
+      <div class="calc-field"><label class="calc-label">Age (years)</label><input class="calc-input" id="egfrAge" type="number" placeholder="45"></div>
+    </div>
+    <label class="calc-label">Sex</label>
+    <div class="seg-row"><button class="seg-btn active" id="egfrM" onclick="setSex('egfr','male')">Male</button><button class="seg-btn" id="egfrF" onclick="setSex('egfr','female')">Female</button></div>
+    <button class="calc-btn" onclick="calcEGFR()">Calculate eGFR</button>
+    <div id="egfrResult" class="hidden"></div>`;
+
+  if(activeCalc==='crcl') box.innerHTML=`
+    <div class="calc-row">
+      <div class="calc-field"><label class="calc-label">Creatinine (mg/dL)</label><input class="calc-input" id="crclCr" type="number" placeholder="1.0"></div>
+      <div class="calc-field"><label class="calc-label">Age</label><input class="calc-input" id="crclAge" type="number" placeholder="45"></div>
+    </div>
+    <div class="calc-row"><div class="calc-field"><label class="calc-label">Weight (kg)</label><input class="calc-input" id="crclWt" type="number" placeholder="70"></div></div>
+    <label class="calc-label">Sex</label>
+    <div class="seg-row"><button class="seg-btn active" id="crclM" onclick="setSex('crcl','male')">Male</button><button class="seg-btn" id="crclF" onclick="setSex('crcl','female')">Female</button></div>
+    <button class="calc-btn" onclick="calcCrCl()">Calculate CrCl</button>
+    <div id="crclResult" class="hidden"></div>`;
+
+  if(activeCalc==='bsa') box.innerHTML=`
+    <div class="calc-row">
+      <div class="calc-field"><label class="calc-label">Height (cm)</label><input class="calc-input" id="bsaH" type="number" placeholder="170"></div>
+      <div class="calc-field"><label class="calc-label">Weight (kg)</label><input class="calc-input" id="bsaW" type="number" placeholder="70"></div>
+    </div>
+    <button class="calc-btn" onclick="calcBSA()">Calculate BSA</button>
+    <div id="bsaResult" class="hidden"></div>`;
+
+  if(activeCalc==='bp') box.innerHTML=`
+    <div class="calc-row">
+      <div class="calc-field"><label class="calc-label">Systolic (mmHg)</label><input class="calc-input" id="bpS" type="number" placeholder="120"></div>
+      <div class="calc-field"><label class="calc-label">Diastolic (mmHg)</label><input class="calc-input" id="bpD" type="number" placeholder="80"></div>
+    </div>
+    <button class="calc-btn" onclick="calcBP()">Classify BP</button>
+    <div id="bpResult" class="hidden"></div>`;
+
+  if(activeCalc==='bsugar') box.innerHTML=`
+    <label class="calc-label">Test Type</label>
+    <div class="seg-row" style="flex-wrap:wrap;">
+      <button class="seg-btn active" id="bsF" onclick="setBsType('fasting')">Fasting</button>
+      <button class="seg-btn" id="bsP" onclick="setBsType('postmeal')">Post-meal</button>
+      <button class="seg-btn" id="bsR" onclick="setBsType('random')">Random</button>
+    </div>
+    <label class="calc-label" style="margin-top:8px;">Blood Sugar (mg/dL)</label>
+    <input class="calc-input" id="bsVal" type="number" placeholder="100" style="margin-bottom:12px;">
+    <button class="calc-btn" onclick="calcBS()">Interpret</button>
+    <div id="bsResult" class="hidden"></div>`;
+}
+
+let sexState = {egfr:'male', crcl:'male'};
+let bsType = 'fasting';
+
+function setSex(calc, sex){
+  sexState[calc]=sex;
+  document.getElementById(calc+'M').className='seg-btn'+(sex==='male'?' active':'');
+  document.getElementById(calc+'F').className='seg-btn'+(sex==='female'?' active':'');
+}
+function setBsType(t){
+  bsType=t;
+  ['F','P','R'].forEach((x,i)=>document.getElementById('bs'+x).className='seg-btn'+((['fasting','postmeal','random'][i]===t)?' active':''));
+}
+
+function showCalcResult(id, num, unit, cat, color){
+  const el = document.getElementById(id);
+  el.className='result-display';
+  el.style.borderColor=color;
+  el.innerHTML=`<div class="result-num" style="color:${color}">${num}</div><div class="result-unit">${unit}</div><div class="result-cat" style="color:${color}">${cat}</div>`;
+}
+
+function calcBMI(){
+  const h=parseFloat(document.getElementById('bmiH').value)/100;
+  const w=parseFloat(document.getElementById('bmiW').value);
+  if(!h||!w)return;
+  const bmi=(w/(h*h)).toFixed(1);
+  const cat=bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese';
+  const col=bmi<18.5?'#3B82F6':bmi<25?'#10B981':bmi<30?'#F59E0B':'#EF4444';
+  showCalcResult('bmiResult',bmi,'BMI Score',cat,col);
+}
+function calcEGFR(){
+  const cr=parseFloat(document.getElementById('egfrCr').value);
+  const age=parseFloat(document.getElementById('egfrAge').value);
+  if(!cr||!age)return;
+  const sex=sexState.egfr;
+  const k=sex==='female'?0.7:0.9, a=sex==='female'?-0.241:-0.302, sf=sex==='female'?1.012:1;
+  const r=cr/k;
+  const egfr=(142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(0.9938,age)*sf).toFixed(1);
+  const stage=egfr>=90?'G1 – Normal':egfr>=60?'G2 – Mildly decreased':egfr>=45?'G3a – Mild-Moderate':egfr>=30?'G3b – Moderate-Severe':egfr>=15?'G4 – Severe':'G5 – Kidney Failure';
+  const col=egfr>=60?'#10B981':egfr>=30?'#F59E0B':'#EF4444';
+  showCalcResult('egfrResult',egfr,'mL/min/1.73m²',stage,col);
+}
+function calcCrCl(){
+  const cr=parseFloat(document.getElementById('crclCr').value);
+  const age=parseFloat(document.getElementById('crclAge').value);
+  const wt=parseFloat(document.getElementById('crclWt').value);
+  if(!cr||!age||!wt)return;
+  let crcl=((140-age)*wt)/(72*cr);
+  if(sexState.crcl==='female')crcl*=0.85;
+  const val=crcl.toFixed(1);
+  const cat=val>=60?'✅ Normal':val>=30?'⚠️ Moderate Impairment':'🔴 Severe Impairment';
+  showCalcResult('crclResult',val,'mL/min (Cockcroft-Gault)',cat,'#0D9488');
+}
+function calcBSA(){
+  const h=parseFloat(document.getElementById('bsaH').value);
+  const w=parseFloat(document.getElementById('bsaW').value);
+  if(!h||!w)return;
+  const bsa=Math.sqrt((h*w)/3600).toFixed(2);
+  showCalcResult('bsaResult',bsa,'m² (Mosteller)','Body Surface Area','#8B5CF6');
+}
+function calcBP(){
+  const s=parseInt(document.getElementById('bpS').value);
+  const d=parseInt(document.getElementById('bpD').value);
+  if(!s||!d)return;
+  let cat,col;
+  if(s<120&&d<80){cat='Normal';col='#10B981';}
+  else if(s<130&&d<80){cat='Elevated';col='#F59E0B';}
+  else if(s<140||d<90){cat='High BP Stage 1';col='#F97316';}
+  else if(s>=180||d>=120){cat='Hypertensive Crisis';col='#EF4444';}
+  else{cat='High BP Stage 2';col='#EF4444';}
+  showCalcResult('bpResult',s+'/'+d,'mmHg',cat,col);
+}
+function calcBS(){
+  const v=parseFloat(document.getElementById('bsVal').value);
+  if(!v)return;
+  let cat,col;
+  if(bsType==='fasting'){
+    if(v<100){cat='Normal';col='#10B981';}
+    else if(v<126){cat='Pre-diabetes (IFG)';col='#F59E0B';}
+    else{cat='Diabetes';col='#EF4444';}
+  } else if(bsType==='postmeal'){
+    if(v<140){cat='Normal';col='#10B981';}
+    else if(v<200){cat='Pre-diabetes (IGT)';col='#F59E0B';}
+    else{cat='Diabetes';col='#EF4444';}
+  } else {
+    if(v<200){cat='Normal / Monitor';col='#10B981';}
+    else{cat='Likely Diabetes — confirm with FBS';col='#EF4444';}
+  }
+  showCalcResult('bsResult',v+' mg/dL','ADA 2024 Criteria',cat,col);
+}
+
+// ─── NEWS ─────────────────────────────────────────────────
+function renderNews(){
+  document.getElementById('newsList').innerHTML = newsItems.map(n=>`
+    <div class="news-card">
+      <div style="display:flex;justify-content:space-between;">
+        <span class="news-tag">${n.tag}</span>
+        <span class="news-time">${n.time}</span>
+      </div>
+      <div class="news-title">${n.title}</div>
+      <div class="news-source">Source: ${n.source}</div>
+    </div>`).join('');
+}
+
+// ─── FAVORITES ────────────────────────────────────────────
+function renderFavs(){
+  const el = document.getElementById('favList');
+  if(favorites.length===0){
+    el.innerHTML=`<div class="empty"><div class="empty-icon">☆</div><div>No favorites yet</div><div style="font-size:12px;margin-top:4px;">Search a topic and tap the star to save</div></div>`;
+    return;
+  }
+  el.innerHTML = favorites.map(f=>`
+    <button class="fav-item" onclick="searchTopic('${f}')">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="color:#F59E0B;">⭐</span>
+        <span class="fav-name">${f}</span>
+      </div>
+      <span class="fav-open">Search ↗</span>
+    </button>`).join('');
+}
+</script>
+</body>
+</html>
